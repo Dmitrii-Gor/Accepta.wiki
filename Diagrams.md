@@ -1,0 +1,1 @@
+[Context Diagramm](https://github.com/Dmitrii-Gor/Accepta/wiki/Context-Diagramm)
