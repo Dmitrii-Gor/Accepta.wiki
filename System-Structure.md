@@ -4,5 +4,5 @@ This picture shows the upper logic of the system. To automate testing, we connec
 
 
 The Accepta hardware module has two interfaces:
-Interface to developer PC (USB)
-Interface to SUT (proprietary interface)
+1. Interface to developer PC (USB)
+1. Interface to SUT (proprietary interface)
