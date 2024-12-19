@@ -5,7 +5,7 @@ On this page you can find links for more detailed information about the project.
 
 1. [System Structure](https://github.com/Dmitrii-Gor/Accepta/wiki/System-Structure) 
 
-logic of the project
+Logic of the project
 
 2. ### [Diagrams](https://github.com/Dmitrii-Gor/Accepta/wiki/Diagrams)
 On this page you can view the diagrams created for the project
