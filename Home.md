@@ -3,7 +3,8 @@ Welcome to the Accepta wiki!
 The goal of the Accepta project is a development of the acceptance testing framework for embedded systems development.
 On this page you can find links for more detailed information about the project.
 
-1. [System Structure](https://github.com/Dmitrii-Gor/Accepta/wiki/System-Structure)
+1. [System Structure](https://github.com/Dmitrii-Gor/Accepta/wiki/System-Structure) 
+
 logic of the project
 
 2. ### [Diagrams](https://github.com/Dmitrii-Gor/Accepta/wiki/Diagrams)
