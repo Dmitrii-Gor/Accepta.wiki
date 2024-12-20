@@ -1,23 +1,22 @@
-На 17.12 в логике проверки работоспособности uart возник вопрос.На данном этапе имеем такую схему:
+On December 17, a question arose about the UART functionality check. At this stage, we have the following setup:
 
-Хост система получает команду
+1. The host system receives a command.
+1. The command is sent to the device under test.
+1. The device processes the command and returns a response.
+1. The host system receives the response.
 
-Команда отправляется на тестируемое устройство
+This solution is simple to implement but has a blocking property caused by the timeout from **HAL_UART_RECEIVE**(we wait until the required number of bytes is received or the function exits due to a timeout).
 
-Тестируемое устройство обрабатывает команду и возвращает ответ
+Alternative Solution
+The second option can be implemented using FreeRTOS by creating a separate task. This would allow us to create a second thread that won’t interfere with the execution of other commands.
 
-Хост система принимает ответ
+Question
+How important is it to avoid the blocking factor in the first solution?
 
-1.Данное решение имеет простую реализацию, но имеет блокирующее свойство вызванное тайм-аутом от HAL_UART_RECEIVE. (мы ждем пока не получим нужное количество байт, либо выходим из функции по тайм-ауту)
+My opinion:
+I believe that switching to FreeRTOS for this task is unnecessary because:
 
-2.Второй вариант решения может быть реализован через FreeRTOS, с помощью создания отдельного таска. Что позволит создать второй поток, который не будет мешать выполнению других команд.
-
-Вопрос заключается в важности отсутствия блокирующего фактора от первого решения.Моё мнение: я считаю, что переход на FreeRtos в данной задаче будет лишним. потому что:
-
-1. Тайм-Аут от уарта не такой большой(1-2 секунды), чтобы это сильно мешало при тестировании:
-
-2. Во время исполнения сценариев все тесты выполняются автономно, следовательно нам не так важен краткосрочный тайм-аут
-
-3. Мы не сможем в одном потоке провести все сценарии тестирования, если появится тест который будет идти параллельно пока выполняются другие. Так как для всех тестов результаты берутся из терминала шаг за шагом. (на каждую команду получаем ответ)
-
-4. При изменении логики под FreeRtos, нужно будет переработать схему тестирования с помощью Cucumber, который сам по себе не предполагает параллельное тестирование. (нужны дополнительные библиотеки) Нам нужно будет добавлять функционал параллельного тестирования, чтобы разбивать тесты на потоки.
+1. The UART timeout is not very long (1-2 seconds), so it doesn’t significantly interfere with testing.
+2. During scenario execution, all tests are performed autonomously, so a short timeout is not critical.
+3. We won’t be able to run all testing scenarios in a single thread if a test needs to run in parallel while others are executing. For all tests, results are taken from the terminal step by step (we send a command and get a response for each).
+4. Changing the logic to FreeRTOS would require reworking the testing scheme with Cucumber, which doesn’t support parallel testing by default (additional libraries would be needed). We would need to add functionality for parallel testing to split the tests into threads.
