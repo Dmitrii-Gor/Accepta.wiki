@@ -8,3 +8,5 @@ Logic of the project
 
 2. ### [Diagrams](https://github.com/Dmitrii-Gor/Accepta/wiki/Diagrams)
 On this page you can view the diagrams created for the project
+
+3.
