@@ -1,0 +1,1 @@
+This page contains all links to the decisions that were made during the implementation of the project
